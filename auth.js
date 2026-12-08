@@ -1,6 +1,6 @@
 // auth.js — token server (production-ready)
 // node auth.js
-// jalan di http://0.0.0.0:8081
+// jalan di http://127.0.0.1:3000
 
 'use strict';
 
@@ -307,13 +307,13 @@ server.on('error', (e) => {
 });
 
 // ── start
-server.listen(PORT, '0.0.0.0', () => {
+server.listen(PORT, '127.0.0.1', () => {
   console.log('');
   console.log(c('g', '╔══════════════════════════════════════════════╗'));
   console.log(c('g', '║') + c('c', '     BAN TOOLS AUTH SERVER — RUNNING          ') + c('g', '║'));
   console.log(c('g', '╚══════════════════════════════════════════════╝'));
   console.log('');
-  console.log(c('c', `  local     : http://localhost:${PORT}`));
+  console.log(c('c', `  local     : http://127.0.0.1:${PORT}`));
   for (const ip of localIPs()) console.log(c('c', `  network   : http://${ip}:${PORT}`));
   console.log(c('dim', `  token file: ${TOKEN_FILE}`));
   console.log(c('dim', `  ttl       : ${TTL_MS / 60000} menit · max ${MAX_TOKENS} token`));

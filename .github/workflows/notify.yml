@@ -1,0 +1,36 @@
+name: ddos-started-notify
+
+on:
+  repository_dispatch:
+    types: [ddos_started]
+  workflow_dispatch:
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: dump payload
+        run: |
+          echo "event: ${{ github.event.action }}"
+          echo "payload: ${{ toJson(github.event.client_payload) }}"
+
+      - name: send discord
+        if: ${{ secrets.DISCORD_WEBHOOK != '' }}
+        env:
+          WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+          PAYLOAD: ${{ toJson(github.event.client_payload) }}
+        run: |
+          curl -s -X POST "$WEBHOOK" \
+            -H "Content-Type: application/json" \
+            -d "{\"content\":\"**ddos started**\n\`\`\`json\n$PAYLOAD\n\`\`\`\"}"
+
+      - name: send telegram
+        if: ${{ secrets.TG_BOT_TOKEN != '8680749388:AAG2x0lZC9Q8UD81bJXPyu-f6dblVX4KxiU' && secrets.TG_CHAT_ID != '1402999777' }}
+        env:
+          BOT: ${{ secrets.TG_BOT_TOKEN }}
+          CHAT: ${{ secrets.TG_CHAT_ID }}
+          PAYLOAD: ${{ toJson(github.event.client_payload) }}
+        run: |
+          curl -s -X POST "https://api.telegram.org/bot$BOT/sendMessage" \
+            -d "chat_id=$CHAT" \
+            --data-urlencode "text=ddos started: $PAYLOAD"
